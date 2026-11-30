@@ -239,7 +239,7 @@ const seed = async () => {
         continue;
       }
       const svc = await Service.create({ ...svcData, createdBy: adminUser?._id });
-      console.log(`   ✅ Created service: ${svc.name} ($${svc.price} / ${svc.duration}min)`);
+      console.log(`   ✅ Created service: ${svc.name} (₹${svc.price} / ${svc.duration}min)`);
     }
 
     // ── Seed Products ───────────────────────────────────────────────────────
@@ -251,7 +251,7 @@ const seed = async () => {
         continue;
       }
       const prod = await Product.create({ ...prodData, createdBy: adminUser?._id });
-      console.log(`   ✅ Created product: ${prod.name} ($${prod.price})`);
+      console.log(`   ✅ Created product: ${prod.name} (₹${prod.price})`);
     }
 
     // ── Summary ─────────────────────────────────────────────────────────────
