@@ -11,6 +11,7 @@
  */
 
 const nodemailer = require('nodemailer');
+const { formatINR, formatIndianDate } = require('./localization');
 
 // ─── Transporter ──────────────────────────────────────────────────────────────
 
@@ -88,9 +89,7 @@ const baseTemplate = (title, bodyHtml) => `
 const sendBookingConfirmation = async (toEmail, toName, booking) => {
   const transporter = createTransporter();
 
-  const formattedDate = new Date(booking.date).toLocaleDateString('en-US', {
-    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
-  });
+  const formattedDate = formatIndianDate(booking.date, 'medium');
 
   const bodyHtml = `
     <h2>Booking Confirmed! 🎉</h2>
@@ -119,15 +118,15 @@ const sendBookingConfirmation = async (toEmail, toName, booking) => {
       </div>
       <div class="detail-row">
         <span class="detail-label">Total Amount</span>
-        <span class="detail-value">$${booking.totalAmount?.toFixed(2)}</span>
+        <span class="detail-value">${formatINR(booking.totalAmount)}</span>
       </div>
       <div class="detail-row">
         <span class="detail-label">Advance Paid</span>
-        <span class="detail-value">$${booking.advanceAmount?.toFixed(2)}</span>
+        <span class="detail-value">${formatINR(booking.advanceAmount)}</span>
       </div>
       <div class="detail-row">
         <span class="detail-label">Balance Due at Salon</span>
-        <span class="detail-value">$${(booking.totalAmount - booking.advanceAmount)?.toFixed(2)}</span>
+        <span class="detail-value">${formatINR((booking.totalAmount || 0) - (booking.advanceAmount || 0))}</span>
       </div>
     </div>
     <p>Please arrive 5–10 minutes before your appointment. If you need to reschedule or cancel, contact us at least 24 hours in advance.</p>
@@ -153,9 +152,7 @@ const sendBookingConfirmation = async (toEmail, toName, booking) => {
 const sendBookingCancellation = async (toEmail, toName, booking) => {
   const transporter = createTransporter();
 
-  const formattedDate = new Date(booking.date).toLocaleDateString('en-US', {
-    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
-  });
+  const formattedDate = formatIndianDate(booking.date, 'medium');
 
   const bodyHtml = `
     <h2>Booking Cancelled</h2>
@@ -241,9 +238,7 @@ const sendQueryReply = async (toEmail, toName, originalSubject, replyText) => {
 const sendAppointmentReminder = async (toEmail, toName, booking) => {
   const transporter = createTransporter();
 
-  const formattedDate = new Date(booking.date).toLocaleDateString('en-US', {
-    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
-  });
+  const formattedDate = formatIndianDate(booking.date, 'medium');
 
   const bodyHtml = `
     <h2>Appointment Reminder 🗓️</h2>

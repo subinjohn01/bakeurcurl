@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getServices } from '../api/services';
 import { FullPageSpinner } from '../components/ui/LoadingSpinner';
+import { formatINR } from '../utils/localization';
 
 const defaultCategories = ['All', 'Hair', 'Coloring', 'Treatments', 'Skincare', 'Waxing', 'Threading', 'Bridal & Makeup'];
 
@@ -201,8 +202,9 @@ const ServicesPage = () => {
                   }}
                 >
                   <div>
-                    <span style={{ fontSize: 24, fontWeight: 800, color: '#F1D592' }}>${service.price}</span>
+                    <span style={{ fontSize: 24, fontWeight: 800, color: '#F1D592' }}>{formatINR(service.price)}</span>
                     <span style={{ color: 'rgba(251,246,238,0.5)', fontSize: 13, marginLeft: 6 }}>/ session</span>
+                    <div style={{ color: 'rgba(241,213,146,0.6)', fontSize: 11, marginTop: 2 }}>*Inclusive of all taxes</div>
                   </div>
                   <span style={{ color: 'rgba(251,246,238,0.55)', fontSize: 13 }}>⏱️ {service.duration} mins</span>
                 </div>

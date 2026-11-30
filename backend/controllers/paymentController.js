@@ -10,6 +10,7 @@
 const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 const Booking = require('../models/Booking');
 const { sendBookingConfirmation } = require('../utils/emailService');
+const { rupeesToPaise } = require('../utils/localization');
 
 // ─── createPaymentIntent ──────────────────────────────────────────────────────
 /**
@@ -52,8 +53,8 @@ const createPaymentIntent = async (req, res, next) => {
       });
     }
 
-    // Amount in cents (Stripe uses smallest currency unit)
-    const amountInCents = Math.round(booking.advanceAmount * 100);
+    // Amount in paise (integer) - Stripe INR uses smallest currency unit (1 INR = 100 paise)
+    const amountInPaise = rupeesToPaise(booking.advanceAmount);
 
     const customerName = booking.customer
       ? booking.customer.name
@@ -62,10 +63,10 @@ const createPaymentIntent = async (req, res, next) => {
       ? booking.customer.email
       : booking.guestInfo?.email;
 
-    // Create PaymentIntent
+    // Create PaymentIntent in INR
     const paymentIntent = await stripe.paymentIntents.create({
-      amount: amountInCents,
-      currency: 'usd',
+      amount: amountInPaise,
+      currency: 'inr',
       automatic_payment_methods: { enabled: true },
       metadata: {
         bookingId: booking.bookingId,
@@ -74,7 +75,7 @@ const createPaymentIntent = async (req, res, next) => {
         customerEmail: customerEmail || '',
         customerName: customerName || '',
       },
-      description: `BakeUrCurl Advance Payment — Booking ${booking.bookingId} (${booking.service?.name})`,
+      description: `BakeUrCurls Advance Payment — Booking #${booking.bookingId} (${booking.service?.name})`,
       receipt_email: customerEmail || undefined,
     });
 
@@ -87,7 +88,7 @@ const createPaymentIntent = async (req, res, next) => {
       clientSecret: paymentIntent.client_secret,
       paymentIntentId: paymentIntent.id,
       amount: booking.advanceAmount,
-      currency: 'usd',
+      currency: 'inr',
       booking: {
         bookingId: booking.bookingId,
         serviceName: booking.service?.name,

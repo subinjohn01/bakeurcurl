@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import axiosInstance from '../api/axios';
 import { useAuth } from '../context/AuthContext';
 import toast from 'react-hot-toast';
+import { formatINR } from '../utils/localization';
 
 // ── Inline style helpers ─────────────────────────────────────────────────────
 const S = {
@@ -108,10 +109,10 @@ const features = [
 
 // ── Services sample ──────────────────────────────────────────────────────────
 const featuredServices = [
-  { name: 'Curl Definition Cut', price: 85, duration: 75, emoji: '✂️', category: 'Haircut' },
-  { name: 'Deep Conditioning', price: 65, duration: 60, emoji: '💧', category: 'Treatment' },
-  { name: 'Color & Highlights', price: 150, duration: 120, emoji: '🎨', category: 'Coloring' },
-  { name: 'Protective Styling', price: 120, duration: 90, emoji: '🌿', category: 'Styling' },
+  { name: 'Curly Hair Dry Cut & Styling', price: 1499, duration: 75, emoji: '✂️', category: 'Hair' },
+  { name: 'Haircutting & Setting', price: 899, duration: 45, emoji: '💇‍♀️', category: 'Hair' },
+  { name: 'Hair Coloring & Grey Coverage', price: 2199, duration: 90, emoji: '🎨', category: 'Coloring' },
+  { name: 'Hair & Scalp Treatments', price: 1899, duration: 60, emoji: '💆‍♀️', category: 'Treatments' },
 ];
 
 // ── HomePage ─────────────────────────────────────────────────────────────────
@@ -491,7 +492,7 @@ const HomePage = () => {
                 <div style={{ padding: '20px 22px' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 8 }}>
                     <h3 style={{ color: '#fff', fontSize: 17, fontWeight: 700, lineHeight: 1.3 }}>{s.name}</h3>
-                    <span style={{ color: '#E8B4A0', fontSize: 18, fontWeight: 800, flexShrink: 0, marginLeft: 8 }}>${s.price}</span>
+                    <span style={{ color: '#E8B4A0', fontSize: 18, fontWeight: 800, flexShrink: 0, marginLeft: 8 }}>{formatINR(s.price)}</span>
                   </div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <span style={{ color: 'rgba(251,246,238,0.4)', fontSize: 13 }}>⏱ {s.duration} min · {s.category}</span>

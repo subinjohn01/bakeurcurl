@@ -3,18 +3,19 @@ import { getProducts } from '../api/products';
 import Badge from '../components/ui/Badge';
 import toast from 'react-hot-toast';
 import { FullPageSpinner } from '../components/ui/LoadingSpinner';
+import { formatINR } from '../utils/localization';
 
 const categories = ['All', 'Shampoo', 'Conditioner', 'Styling', 'Treatment', 'Tools'];
 
 const mockProducts = [
-  { _id: '1', name: 'DevaCurl SuperCream', category: 'Styling', price: 28, brand: 'DevaCurl', stock: 15, description: 'Rich curl-defining cream for medium-to-thick, dry curls.', emoji: '🧴' },
-  { _id: '2', name: 'SheaMoisture Curl Shampoo', category: 'Shampoo', price: 16, brand: 'SheaMoisture', stock: 22, description: 'Sulfate-free cleanser infused with coconut oil and shea butter.', emoji: '🫧' },
-  { _id: '3', name: 'OUAI Leave-In Conditioner', category: 'Conditioner', price: 34, brand: 'OUAI', stock: 0, description: 'Detangling, smoothing leave-in spray for instant softness.', emoji: '💦' },
-  { _id: '4', name: 'Mielle Scalp Serum', category: 'Treatment', price: 22, brand: 'Mielle', stock: 8, description: 'Biotin & tea tree scalp oil for stimulating healthy hair growth.', emoji: '🌿' },
-  { _id: '5', name: 'Denman D3 Brush', category: 'Tools', price: 19, brand: 'Denman', stock: 30, description: 'Classic styling brush for clumping and defining curls with ease.', emoji: '🖌️' },
-  { _id: '6', name: 'Cantu Curl Activator', category: 'Styling', price: 12, brand: 'Cantu', stock: 3, description: 'Lightweight gel-cream for moisture, frizz control and curl definition.', emoji: '✨' },
-  { _id: '7', name: 'Briogeo Curl Charisma', category: 'Conditioner', price: 32, brand: 'Briogeo', stock: 18, description: 'Rice amino + avocado hydrating conditioner for all curl types.', emoji: '🥑' },
-  { _id: '8', name: 'NaturAll Club Deep Mask', category: 'Treatment', price: 26, brand: 'NaturAll Club', stock: 11, description: 'Avocado-based deep conditioning mask for extra dry, damaged curls.', emoji: '🍵' },
+  { _id: '1', name: 'DevaCurl SuperCream', category: 'Styling', price: 1899, brand: 'DevaCurl', stock: 15, description: 'Rich curl-defining cream for medium-to-thick, dry curls.', emoji: '🧴' },
+  { _id: '2', name: 'SheaMoisture Curl Shampoo', category: 'Shampoo', price: 999, brand: 'SheaMoisture', stock: 22, description: 'Sulfate-free cleanser infused with coconut oil and shea butter.', emoji: '🫧' },
+  { _id: '3', name: 'OUAI Leave-In Conditioner', category: 'Conditioner', price: 2499, brand: 'OUAI', stock: 0, description: 'Detangling, smoothing leave-in spray for instant softness.', emoji: '💦' },
+  { _id: '4', name: 'Mielle Scalp Serum', category: 'Treatment', price: 1499, brand: 'Mielle', stock: 8, description: 'Biotin & tea tree scalp oil for stimulating healthy hair growth.', emoji: '🌿' },
+  { _id: '5', name: 'Denman D3 Brush', category: 'Tools', price: 1299, brand: 'Denman', stock: 30, description: 'Classic styling brush for clumping and defining curls with ease.', emoji: '🖌️' },
+  { _id: '6', name: 'Cantu Curl Activator', category: 'Styling', price: 899, brand: 'Cantu', stock: 3, description: 'Lightweight gel-cream for moisture, frizz control and curl definition.', emoji: '✨' },
+  { _id: '7', name: 'Briogeo Curl Charisma', category: 'Conditioner', price: 2299, brand: 'Briogeo', stock: 18, description: 'Rice amino + avocado hydrating conditioner for all curl types.', emoji: '🥑' },
+  { _id: '8', name: 'NaturAll Club Deep Mask', category: 'Treatment', price: 1799, brand: 'NaturAll Club', stock: 11, description: 'Avocado-based deep conditioning mask for extra dry, damaged curls.', emoji: '🍵' },
 ];
 
 const getStockStatus = (stock) => {
@@ -159,7 +160,7 @@ const ProductsPage = () => {
                     <p style={{ color: 'rgba(251,246,238,0.45)', fontSize: 13, lineHeight: 1.6, marginBottom: 16 }}>{product.description}</p>
 
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <span style={{ color: '#E8B4A0', fontSize: 22, fontWeight: 800 }}>${product.price}</span>
+                      <span style={{ color: '#E8B4A0', fontSize: 22, fontWeight: 800 }}>{formatINR(product.price)}</span>
                       <button
                         onClick={() => !isOOS && handleInquire(product)}
                         disabled={isOOS}

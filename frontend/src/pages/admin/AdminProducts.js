@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { AdminSidebarNav } from './AdminDashboard';
 import axiosInstance from '../../api/axios';
 import toast from 'react-hot-toast';
+import { formatINR } from '../../utils/localization';
 
 const S = {
   page: { minHeight: '100vh', background: '#231812', display: 'flex', fontFamily: "'Inter', sans-serif", color: '#fff' },
@@ -209,7 +210,7 @@ export default function AdminProducts() {
               <div style={S.cardBody}>
                 <div style={S.cardTitle}>{p.name}</div>
                 <div style={S.cardMeta}>{p.brand} · {p.category}</div>
-                <div style={S.cardPrice}>${p.price}</div>
+                <div style={S.cardPrice}>{formatINR(p.price)}</div>
                 <div style={S.stock(p.stock < 5)}>
                   {p.stock > 0 ? `${p.stock} in stock${p.stock < 5 ? ' — Low!' : ''}` : 'Out of stock'}
                 </div>

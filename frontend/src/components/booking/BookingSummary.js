@@ -1,5 +1,6 @@
 import React from 'react';
 import Badge from '../ui/Badge';
+import { formatINR, formatIndianDate } from '../../utils/localization';
 
 const BookingSummary = ({ service, date, timeSlot, stylist, customerInfo, paymentOption, appliedCoupon }) => {
   const glassCard = {
@@ -56,21 +57,22 @@ const BookingSummary = ({ service, date, timeSlot, stylist, customerInfo, paymen
             {appliedCoupon ? (
               <>
                 <div style={{ color: 'rgba(251,246,238,0.4)', textDecoration: 'line-through', fontSize: 14 }}>
-                  ₹{service.price}
+                  {formatINR(service.price)}
                 </div>
                 <div style={{ color: '#34D399', fontSize: 20, fontWeight: 800 }}>
-                  ₹{appliedCoupon.finalAmount}
+                  {formatINR(appliedCoupon.finalAmount)}
                 </div>
               </>
             ) : (
-              <span style={{ color: '#E8B4A0', fontSize: 22, fontWeight: 800 }}>₹{service.price}</span>
+              <span style={{ color: '#E8B4A0', fontSize: 22, fontWeight: 800 }}>{formatINR(service.price)}</span>
             )}
+            <div style={{ color: 'rgba(241,213,146,0.6)', fontSize: 11, marginTop: 2 }}>*Inclusive of all taxes</div>
           </div>
         </div>
       )}
 
       <div>
-        {row('Date', date ? new Date(date).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) : null)}
+        {row('Date', date ? formatIndianDate(date, { format: 'long' }) : null)}
         {row('Time', timeSlot)}
         {row('Stylist', stylist?.name)}
         {customerInfo?.name && row('Customer', customerInfo.name)}
@@ -80,7 +82,7 @@ const BookingSummary = ({ service, date, timeSlot, stylist, customerInfo, paymen
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 0', borderBottom: '1px solid rgba(251,246,238,0.07)' }}>
             <span style={{ color: '#34D399', fontSize: 14, fontWeight: 600 }}>🎁 Loyalty Coupon</span>
             <span style={{ color: '#34D399', fontSize: 14, fontWeight: 700 }}>
-              -₹{appliedCoupon.discountAmount} ({appliedCoupon.code})
+              -{formatINR(appliedCoupon.discountAmount)} ({appliedCoupon.code})
             </span>
           </div>
         )}
@@ -96,17 +98,17 @@ const BookingSummary = ({ service, date, timeSlot, stylist, customerInfo, paymen
             <>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
                 <span style={{ color: 'rgba(251,246,238,0.55)', fontSize: 13 }}>Final Payable</span>
-                <span style={{ color: '#fff', fontSize: 13, fontWeight: 600 }}>₹{finalPrice}</span>
+                <span style={{ color: '#fff', fontSize: 13, fontWeight: 600 }}>{formatINR(finalPrice)}</span>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', paddingTop: 8, borderTop: '1px dashed rgba(251,246,238,0.1)' }}>
                 <span style={{ color: '#E8B4A0', fontSize: 14, fontWeight: 600 }}>30% Advance Due</span>
-                <span style={{ color: '#E8B4A0', fontSize: 18, fontWeight: 800 }}>₹{advanceAmount}</span>
+                <span style={{ color: '#E8B4A0', fontSize: 18, fontWeight: 800 }}>{formatINR(advanceAmount, { autoDecimals: true })}</span>
               </div>
             </>
           )}
           {paymentOption === 'salon' && (
             <p style={{ color: 'rgba(251,246,238,0.55)', fontSize: 13 }}>
-              Total payable at salon: <strong style={{ color: '#F1D592' }}>₹{finalPrice}</strong> on appointment day.
+              Total payable at salon: <strong style={{ color: '#F1D592' }}>{formatINR(finalPrice)}</strong> on appointment day.
             </p>
           )}
         </div>

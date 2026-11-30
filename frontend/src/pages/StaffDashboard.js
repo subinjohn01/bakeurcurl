@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import axiosInstance from '../api/axios';
 import toast from 'react-hot-toast';
+import { formatIndianDate } from '../utils/localization';
 
 const S = {
   page: { minHeight: '100vh', background: '#231812', padding: '2rem', fontFamily: "'Inter', sans-serif", color: '#fff' },
@@ -135,7 +136,7 @@ export default function StaffDashboard() {
                   <div style={S.service}>{b.servic.name}</div>
                   <div style={S.meta}>
                     👤 {b.customer?.name || b.guestInfo?.name} &nbsp;·&nbsp;
-                    📅 {new Date(b.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })} at {b.timeSlot} &nbsp;·&nbsp;
+                    📅 {formatIndianDate(b.date, { format: 'medium' })} at {b.timeSlot} &nbsp;·&nbsp;
                     📞 {b.customer?.phone || b.guestInfo?.phone || 'N/A'}
                   </div>
                 </div>

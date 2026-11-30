@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import axiosInstance from '../api/axios';
 import toast from 'react-hot-toast';
+import { formatINR, formatIndianDate } from '../utils/localization';
 
 const S = {
   page: { minHeight: '100vh', background: '#231812', padding: '2rem', fontFamily: "'Inter', sans-serif", color: '#fff' },
@@ -204,12 +205,12 @@ export default function CustomerDashboard() {
                   <div style={S.bookingId}>{b.bookingId}</div>
                   <div style={S.service}>{b.service?.name || 'Curl Service'}</div>
                   <div style={S.meta}>
-                    📅 {new Date(b.date).toLocaleDateString('en-IN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
+                    📅 {formatIndianDate(b.date, { format: 'long' })}
                     &nbsp;·&nbsp; 🕐 {b.timeSlot}
                     &nbsp;·&nbsp; 💆 {b.staff?.name || 'Any Stylist'}
                   </div>
                   <div style={{ ...S.meta, marginTop: '0.4rem' }}>
-                    💰 ${b.totalAmount} — {b.paymentStatus === 'advance_paid' ? '30% advance paid' : b.paymentStatus === 'fully_paid' ? 'Fully paid' : 'Pay at salon'}
+                    💰 {formatINR(b.totalAmount)} — {b.paymentStatus === 'advance_paid' ? '30% advance paid' : b.paymentStatus === 'fully_paid' ? 'Fully paid' : 'Pay at salon'}
                   </div>
                 </div>
                 <div style={S.actions}>

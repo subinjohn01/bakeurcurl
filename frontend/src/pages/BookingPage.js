@@ -9,6 +9,7 @@ import axiosInstance from '../api/axios';
 import BookingSummary from '../components/booking/BookingSummary';
 import PaymentForm from '../components/booking/PaymentForm';
 import toast from 'react-hot-toast';
+import { formatINR, validateAndFormatPhone } from '../utils/localization';
 
 const stripePromise = loadStripe(process.env.REACT_APP_STRIPE_PK || 'pk_test_placeholder');
 
@@ -319,7 +320,7 @@ const BookingPage = () => {
                             {svc.duration} mins • {svc.category || 'Specialized'}
                           </p>
                         </div>
-                        <span style={{ color: '#F1D592', fontWeight: 800, fontSize: 18 }}>${svc.price}</span>
+                        <span style={{ color: '#F1D592', fontWeight: 800, fontSize: 18 }}>{formatINR(svc.price)}</span>
                         {isSelected && (
                           <div style={{ width: 22, height: 22, borderRadius: '50%', background: '#F1D592', color: '#18100B', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, fontWeight: 900, marginLeft: 10 }}>
                             ✓
