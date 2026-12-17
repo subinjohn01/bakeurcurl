@@ -94,9 +94,37 @@ export default function ContactPage() {
         </div>
         <div style={S.infoCard}>
           <div style={S.infoTitle}><span>📸</span> Connect With Us</div>
-          <div style={S.infoItem}>WhatsApp: +91 70120 01472</div>
-          <div style={S.infoItem}>Email: bakeurcurls@gmail.com</div>
-          <div style={S.infoItem}>Instagram: @bakeurcurls</div>
+          <div style={S.infoItem}>
+            WhatsApp:{' '}
+            <a
+              href="https://wa.me/917012001472"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: '#F1D592', textDecoration: 'none' }}
+            >
+              +91 70120 01472
+            </a>
+          </div>
+          <div style={S.infoItem}>
+            Email:{' '}
+            <a
+              href="mailto:bakeurcurls@gmail.com"
+              style={{ color: '#F1D592', textDecoration: 'none' }}
+            >
+              bakeurcurls@gmail.com
+            </a>
+          </div>
+          <div style={S.infoItem}>
+            <a
+              href="https://www.instagram.com/bakeurcurls/"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: 'inherit', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+              title="Visit BakeUrCurls on Instagram"
+            >
+              Instagram: <span style={{ color: '#F1D592', fontWeight: 600 }}>@bakeurcurls</span>
+            </a>
+          </div>
         </div>
       </div>
 
