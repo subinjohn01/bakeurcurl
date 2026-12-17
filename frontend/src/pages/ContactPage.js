@@ -78,8 +78,9 @@ export default function ContactPage() {
       <div style={S.grid}>
         <div style={S.infoCard}>
           <div style={S.infoTitle}><span>📍</span> Salon Location</div>
-          <div style={S.infoItem}>2nd Floor, F Square, Pattom-Kesawadasapuram Road</div>
-          <div style={S.infoItem}>Oppst. Chalakuzhi Road, Trivandrum, Kerala - 695004</div>
+          <div style={S.infoItem}>2nd Floor, F Square, Pattom-Kesavadasapuram Road</div>
+          <div style={S.infoItem}>Above Metro Shoes, Opposite Chalakuzhi Road,</div>
+          <div style={S.infoItem}>Trivandrum, Kerala - 695004</div>
         </div>
         <div style={S.infoCard}>
           <div style={S.infoTitle}><span>🕒</span> Salon Hours</div>

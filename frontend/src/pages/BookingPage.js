@@ -280,7 +280,7 @@ const BookingPage = () => {
             Book Your Appointment
           </h1>
           <p style={{ color: 'rgba(251,246,238,0.65)', fontSize: 16 }}>
-            BakeUrCurls Salon — 2nd Floor, F Square, Pattom, Trivandrum
+            BakeUrCurls Salon — 2nd Floor, F Square, Above Metro Shoes, Pattom-Kesavadasapuram Road, Trivandrum
           </p>
         </div>
 

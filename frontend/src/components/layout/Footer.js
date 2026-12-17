@@ -133,7 +133,7 @@ const Footer = () => {
               <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
                 <span style={{ fontSize: 16 }}>📍</span>
                 <span style={{ color: 'rgba(251,246,238,0.75)', fontSize: 13, lineHeight: 1.6 }}>
-                  2nd Floor, F Square, Pattom-Kesawadasapuram Road, Oppst. Chalakuzhi Road, Trivandrum, Kerala - 695004
+                  2nd Floor, F Square, Pattom-Kesavadasapuram Road, Above Metro Shoes, Opposite Chalakuzhi Road, Trivandrum, Kerala - 695004
                 </span>
               </div>
               <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>

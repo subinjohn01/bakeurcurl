@@ -118,7 +118,7 @@ export const exportToPDF = ({ title, subtitle, columns, data, summaryStats = [] 
         </table>
 
         <div class="footer">
-          BakeUrCurls &bull; 2nd Floor, F Square, Pattom-Kesawadasapuram Road, Oppst. Chalakuzhi Road, Trivandrum &bull; +91 70120 01472
+          BakeUrCurls &bull; 2nd Floor, F Square, Pattom-Kesavadasapuram Road, Above Metro Shoes, Opposite Chalakuzhi Road, Trivandrum - 695004 &bull; +91 70120 01472
         </div>
         <script>
           window.onload = function() {
