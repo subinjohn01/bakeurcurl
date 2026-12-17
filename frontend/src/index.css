@@ -301,3 +301,74 @@ img {
   box-shadow: 0 0 0 1px rgba(241, 213, 146, 0.65);
 }
 
+/* Single-Glance Login Page */
+.buc-login-page {
+  min-height: calc(100vh - 68px);
+  min-height: calc(100dvh - 68px);
+  background: radial-gradient(circle at 18% 20%, rgba(168, 122, 81, 0.22), transparent 45%),
+              radial-gradient(circle at 85% 80%, rgba(232, 180, 160, 0.14), transparent 45%),
+              linear-gradient(135deg, #1b120d 0%, #231812 50%, #1a110c 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 20px;
+}
+
+.buc-login-shell {
+  width: 100%;
+  max-width: 1020px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 440px);
+  gap: 40px;
+  align-items: center;
+}
+
+.buc-login-card {
+  background: rgba(251, 246, 238, 0.045);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(241, 213, 146, 0.22);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.buc-login-input {
+  width: 100%;
+  padding: 11px 14px;
+  background: rgba(251, 246, 238, 0.06);
+  border: 1px solid rgba(251, 246, 238, 0.16);
+  border-radius: 10px;
+  color: #FBF6EE;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.buc-login-input:focus {
+  border-color: #F1D592;
+  background: rgba(251, 246, 238, 0.09);
+}
+
+@media (max-width: 860px) {
+  .buc-login-page {
+    padding: 16px;
+    align-items: flex-start;
+  }
+
+  .buc-login-shell {
+    grid-template-columns: 1fr;
+    max-width: 440px;
+    gap: 16px;
+    margin-top: 8px;
+  }
+
+  .buc-login-brand {
+    display: none;
+  }
+
+  .buc-login-card {
+    padding: 22px 18px;
+  }
+}
+
