@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import axios from '../api/axios';
 import toast from 'react-hot-toast';
+import InstagramFeedCarousel from '../components/social/InstagramFeedCarousel';
 
 const S = {
   page: { minHeight: '100vh', background: '#231812', padding: '2rem', fontFamily: "'Inter', sans-serif", color: '#FBF6EE' },
@@ -159,6 +160,8 @@ export default function ContactPage() {
           </button>
         </form>
       </div>
+
+      <InstagramFeedCarousel compact />
     </div>
   );
 }

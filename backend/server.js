@@ -27,6 +27,7 @@ const queryRoutes = require('./routes/queryRoutes');
 const couponRoutes = require('./routes/couponRoutes');
 const customerRoutes = require('./routes/customerRoutes');
 const reviewRoutes = require('./routes/reviewRoutes');
+const instagramRoutes = require('./routes/instagramRoutes');
 
 // Import error handler middleware
 const errorHandler = require('./middleware/errorHandler');
@@ -93,6 +94,7 @@ app.use('/api/queries', queryRoutes);
 app.use('/api/coupons', couponRoutes);
 app.use('/api/customers', customerRoutes);
 app.use('/api/reviews', reviewRoutes);
+app.use('/api/instagram', instagramRoutes);
 
 // Health-check endpoint
 app.get('/api/health', (_req, res) => {

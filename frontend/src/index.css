@@ -181,3 +181,123 @@ img {
   pointer-events: auto !important;
 }
 
+/* Visually hidden live region */
+.buc-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Instagram Feed Carousel */
+.buc-ig-viewport {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.buc-ig-track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  touch-action: manipulation;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  border-radius: 20px;
+}
+
+.buc-ig-track::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .buc-ig-track {
+    scroll-behavior: smooth;
+  }
+}
+
+.buc-ig-slide {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  min-width: 0;
+}
+
+.buc-ig-controls {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.buc-ig-nav-btn {
+  pointer-events: auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(26, 18, 13, 0.82);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(241, 213, 146, 0.55);
+  color: #F1D592;
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.buc-ig-nav-btn:hover {
+  background: rgba(168, 122, 81, 0.9);
+  color: #fff;
+  transform: scale(1.06);
+}
+
+.buc-ig-nav-btn:focus-visible,
+.buc-ig-marker-btn:focus-visible,
+.buc-ig-action-btn:focus-visible {
+  outline: 2px solid #F1D592;
+  outline-offset: 3px;
+}
+
+.buc-ig-markers {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 16px;
+}
+
+.buc-ig-marker-btn {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 7px solid transparent;
+  background-clip: padding-box;
+  border-radius: 999px;
+  background-color: rgba(251, 246, 238, 0.28);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.buc-ig-marker-btn[aria-current="true"] {
+  width: 40px;
+  background-color: #F1D592;
+  box-shadow: 0 0 0 1px rgba(241, 213, 146, 0.65);
+}
+

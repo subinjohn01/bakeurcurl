@@ -4,6 +4,7 @@ import axiosInstance from '../api/axios';
 import { useAuth } from '../context/AuthContext';
 import toast from 'react-hot-toast';
 import { formatINR } from '../utils/localization';
+import InstagramFeedCarousel from '../components/social/InstagramFeedCarousel';
 
 // ── Inline style helpers ─────────────────────────────────────────────────────
 const S = {
@@ -619,6 +620,9 @@ const HomePage = () => {
           </div>
         </div>
       </section>
+
+      {/* ── INSTAGRAM ROTATING FEED ── */}
+      <InstagramFeedCarousel />
 
       {/* ── CTA BANNER ── */}
       <section style={{ padding: '80px 24px' }}>
