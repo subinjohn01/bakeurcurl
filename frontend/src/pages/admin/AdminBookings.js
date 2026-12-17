@@ -79,7 +79,7 @@ const S = {
   },
   th: {
     textAlign: 'left',
-    padding: '0.85rem 1rem',
+    padding: '0.8rem 0.65rem',
     color: 'rgba(251,246,238,0.5)',
     fontSize: '0.72rem',
     fontWeight: '700',
@@ -89,10 +89,11 @@ const S = {
     whiteSpace: 'nowrap',
   },
   td: {
-    padding: '0.9rem 1rem',
+    padding: '0.85rem 0.65rem',
     borderBottom: '1px solid rgba(251,246,238,0.06)',
-    fontSize: '0.84rem',
+    fontSize: '0.83rem',
     verticalAlign: 'middle',
+    overflowWrap: 'break-word',
   },
   actionBtn: (color) => ({
     padding: '0.35rem 0.65rem',
@@ -229,7 +230,7 @@ export default function AdminBookings() {
   const [phoneSearch, setPhoneSearch] = useState('');
   const [staffFilter, setStaffFilter] = useState('all');
   const [dateFilter, setDateFilter] = useState('');
-  const [viewMode, setViewMode] = useState(() => (typeof window !== 'undefined' && window.innerWidth < 900 ? 'cards' : 'table'));
+  const [viewMode, setViewMode] = useState(() => (typeof window !== 'undefined' && window.innerWidth < 960 ? 'cards' : 'table'));
   const [activeRowId, setActiveRowId] = useState(null);
   const [selected, setSelected] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -628,7 +629,7 @@ export default function AdminBookings() {
     <div style={S.page} className="buc-ab-page">
       <AdminSidebarNav active="/admin/bookings" />
 
-      <div style={S.content}>
+      <div style={S.content} className="buc-ab-content">
         {/* Header & Primary Action Buttons */}
         <div style={S.header}>
           <div>
@@ -877,15 +878,20 @@ export default function AdminBookings() {
               className="buc-ab-table-wrap"
             >
               <table className="buc-ab-table">
+                <colgroup>
+                  <col style={{ width: '20%' }} />
+                  <col style={{ width: '29%' }} />
+                  <col style={{ width: '23%' }} />
+                  <col style={{ width: '16%' }} />
+                  <col style={{ width: '12%' }} />
+                </colgroup>
                 <thead>
                   <tr>
                     {[
-                      'Booking ID',
+                      'Appointment',
                       'Customer & Contact',
                       'Service & Stylist',
-                      'Date & Time',
-                      'Amount',
-                      'Payment',
+                      'Amount & Payment',
                       'Status',
                     ].map((h) => (
                       <th key={h} style={S.th}>
@@ -926,14 +932,21 @@ export default function AdminBookings() {
                           background: isRowActive ? 'rgba(241, 213, 146, 0.09)' : undefined,
                         }}
                       >
-                        <td style={{ ...S.td, color: '#E8B4A0', fontWeight: '700', whiteSpace: 'nowrap' }}>
-                          {b.bookingId}
+                        <td style={S.td}>
+                          <div style={{ color: isToday ? '#34D399' : '#F1D592', fontWeight: '700' }}>
+                            {isToday ? 'Today' : formatIndianDate(b.date, { format: 'medium' })} · {b.timeSlot}
+                          </div>
+                          <div style={{ color: '#E8B4A0', fontSize: '0.74rem', fontWeight: '700', marginTop: 3 }}>
+                            {b.bookingId}
+                          </div>
                         </td>
                         <td style={S.td}>
-                          <div style={{ fontWeight: '600', color: '#FBF6EE' }}>{customerName}</div>
-                          <div style={{ display: 'flex', flexDirection: 'column', gap: 3, marginTop: 4, fontSize: '0.78rem' }}>
+                          <div className="buc-ab-ellipsis" style={{ fontWeight: '600', color: '#FBF6EE' }} title={customerName}>
+                            {customerName}
+                          </div>
+                          <div style={{ display: 'flex', flexDirection: 'column', gap: 3, marginTop: 4, fontSize: '0.76rem' }}>
                             {customerPhone ? (
-                              <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                              <div style={{ display: 'flex', alignItems: 'center', gap: 5, flexWrap: 'wrap' }}>
                                 <span style={{ color: '#F1D592' }}>📞 {customerPhone}</span>
                                 <a
                                   href={`tel:${customerPhone}`}
@@ -944,7 +957,7 @@ export default function AdminBookings() {
                                     borderRadius: '5px',
                                     background: 'rgba(16,185,129,0.16)',
                                     color: '#34D399',
-                                    fontSize: '0.7rem',
+                                    fontSize: '0.68rem',
                                     fontWeight: '700',
                                     textDecoration: 'none',
                                   }}
@@ -963,7 +976,7 @@ export default function AdminBookings() {
                                     borderRadius: '5px',
                                     background: 'rgba(52,211,153,0.18)',
                                     color: '#6EE7B7',
-                                    fontSize: '0.7rem',
+                                    fontSize: '0.68rem',
                                     fontWeight: '700',
                                     textDecoration: 'none',
                                   }}
@@ -976,34 +989,28 @@ export default function AdminBookings() {
                               <span style={{ color: 'rgba(251,246,238,0.35)', fontSize: '0.74rem' }}>No phone provided</span>
                             )}
                             {customerEmail && (
-                              <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                                <span style={{ color: 'rgba(251,246,238,0.58)' }}>✉️ {customerEmail}</span>
-                              </div>
+                              <span className="buc-ab-ellipsis" style={{ color: 'rgba(251,246,238,0.58)' }} title={customerEmail}>
+                                ✉️ {customerEmail}
+                              </span>
                             )}
                           </div>
                         </td>
                         <td style={S.td}>
-                          <div style={{ fontWeight: '600', color: '#fff' }}>{b.service?.name || 'Service'}</div>
-                          <div style={{ fontSize: '0.75rem', color: 'rgba(251,246,238,0.5)', marginTop: 2 }}>
+                          <div style={{ fontWeight: '600', color: '#fff', lineHeight: 1.35 }}>{b.service?.name || 'Service'}</div>
+                          <div style={{ fontSize: '0.74rem', color: 'rgba(251,246,238,0.52)', marginTop: 3 }}>
                             💆 {b.staff?.name || 'Any Stylist'}
                           </div>
                         </td>
-                        <td style={{ ...S.td, whiteSpace: 'nowrap' }}>
-                          <div style={{ color: isToday ? '#34D399' : '#F1D592', fontWeight: '700' }}>
-                            {isToday ? 'Today' : formatIndianDate(b.date, { format: 'medium' })}
+                        <td style={S.td}>
+                          <div style={{ fontWeight: '700', color: '#F1D592', marginBottom: 4 }}>
+                            {formatINR(b.totalAmount)}
                           </div>
-                          <div style={{ fontSize: '0.76rem', color: 'rgba(251,246,238,0.6)', marginTop: 2 }}>{b.timeSlot}</div>
-                        </td>
-                        <td style={{ ...S.td, fontWeight: '700', color: '#F1D592', whiteSpace: 'nowrap' }}>
-                          {formatINR(b.totalAmount)}
-                          {b.advanceAmount > 0 && (
-                            <div style={{ fontSize: '0.7rem', color: 'rgba(251,246,238,0.5)', fontWeight: '500' }}>
+                          <Badge s={b.paymentStatus} colorMap={paymentColors} />
+                          {b.advanceAmount > 0 && b.paymentStatus !== 'fully_paid' && (
+                            <div style={{ fontSize: '0.68rem', color: 'rgba(251,246,238,0.5)', marginTop: 3 }}>
                               Adv: {formatINR(b.advanceAmount)}
                             </div>
                           )}
-                        </td>
-                        <td style={S.td}>
-                          <Badge s={b.paymentStatus} colorMap={paymentColors} />
                         </td>
                         <td style={S.td}>
                           <Badge s={b.status} colorMap={statusColors} />
