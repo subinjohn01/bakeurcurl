@@ -445,6 +445,11 @@ dialog.buc-ab-dialog[open] {
   background: rgba(251, 246, 238, 0.04);
 }
 
+.buc-ab-row:focus-visible {
+  outline: 2px solid #F1D592;
+  outline-offset: -2px;
+}
+
 .buc-ab-pill-strip {
   display: flex;
   gap: 8px;

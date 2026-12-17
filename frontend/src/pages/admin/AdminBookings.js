@@ -230,6 +230,7 @@ export default function AdminBookings() {
   const [staffFilter, setStaffFilter] = useState('all');
   const [dateFilter, setDateFilter] = useState('');
   const [viewMode, setViewMode] = useState(() => (typeof window !== 'undefined' && window.innerWidth < 900 ? 'cards' : 'table'));
+  const [activeRowId, setActiveRowId] = useState(null);
   const [selected, setSelected] = useState(null);
   const [loading, setLoading] = useState(true);
 
@@ -854,148 +855,165 @@ export default function AdminBookings() {
             No bookings match your active filters.
           </div>
         ) : viewMode === 'table' ? (
-          <div
-            tabIndex={0}
-            role="region"
-            aria-label="Bookings table"
-            className="buc-ab-table-wrap"
-          >
-            <table className="buc-ab-table">
-              <thead>
-                <tr>
-                  {[
-                    'Booking ID',
-                    'Customer & Contact',
-                    'Service & Stylist',
-                    'Date & Time',
-                    'Amount',
-                    'Payment',
-                    'Status',
-                    'Actions',
-                  ].map((h) => (
-                    <th key={h} style={S.th}>
-                      {h}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {filtered.map((b) => {
-                  const customerName = b.customer?.name || b.guestInfo?.name || 'Guest';
-                  const customerEmail = b.customer?.email || b.guestInfo?.email || '';
-                  const customerPhone = b.customer?.phone || b.guestInfo?.phone || '';
-                  const isToday = isSameDay(b.date, todayYMD);
+          <div>
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '8px',
+                marginBottom: '8px',
+                padding: '0 4px',
+                fontSize: '0.78rem',
+                color: 'rgba(241,213,146,0.75)',
+              }}
+            >
+              <span>💡 Tip: Double-click any booking row (or press Enter) to view details &amp; manage actions.</span>
+            </div>
+            <div
+              tabIndex={0}
+              role="region"
+              aria-label="Bookings table"
+              className="buc-ab-table-wrap"
+            >
+              <table className="buc-ab-table">
+                <thead>
+                  <tr>
+                    {[
+                      'Booking ID',
+                      'Customer & Contact',
+                      'Service & Stylist',
+                      'Date & Time',
+                      'Amount',
+                      'Payment',
+                      'Status',
+                    ].map((h) => (
+                      <th key={h} style={S.th}>
+                        {h}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {filtered.map((b) => {
+                    const customerName = b.customer?.name || b.guestInfo?.name || 'Guest';
+                    const customerEmail = b.customer?.email || b.guestInfo?.email || '';
+                    const customerPhone = b.customer?.phone || b.guestInfo?.phone || '';
+                    const isToday = isSameDay(b.date, todayYMD);
+                    const isRowActive = activeRowId === b._id || selected?._id === b._id;
 
-                  return (
-                    <tr
-                      key={b._id}
-                      className="buc-ab-row"
-                      onClick={() => setSelected(b)}
-                      style={{ cursor: 'pointer' }}
-                    >
-                      <td style={{ ...S.td, color: '#E8B4A0', fontWeight: '700', whiteSpace: 'nowrap' }}>
-                        {b.bookingId}
-                      </td>
-                      <td style={S.td}>
-                        <div style={{ fontWeight: '600', color: '#FBF6EE' }}>{customerName}</div>
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: 3, marginTop: 4, fontSize: '0.78rem' }}>
-                          {customerPhone ? (
-                            <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-                              <span style={{ color: '#F1D592' }}>📞 {customerPhone}</span>
-                              <a
-                                href={`tel:${customerPhone}`}
-                                onClick={(e) => e.stopPropagation()}
-                                style={{
-                                  padding: '1px 6px',
-                                  borderRadius: '5px',
-                                  background: 'rgba(16,185,129,0.16)',
-                                  color: '#34D399',
-                                  fontSize: '0.7rem',
-                                  fontWeight: '700',
-                                  textDecoration: 'none',
-                                }}
-                                title="Call customer"
-                              >
-                                Call
-                              </a>
-                              <a
-                                href={buildWhatsAppHref(customerPhone, customerName, b)}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                onClick={(e) => e.stopPropagation()}
-                                style={{
-                                  padding: '1px 6px',
-                                  borderRadius: '5px',
-                                  background: 'rgba(52,211,153,0.18)',
-                                  color: '#6EE7B7',
-                                  fontSize: '0.7rem',
-                                  fontWeight: '700',
-                                  textDecoration: 'none',
-                                }}
-                                title="Send WhatsApp appointment reminder with pre-filled message"
-                              >
-                                WA
-                              </a>
-                            </div>
-                          ) : (
-                            <span style={{ color: 'rgba(251,246,238,0.35)', fontSize: '0.74rem' }}>No phone provided</span>
-                          )}
-                          {customerEmail && (
-                            <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                              <span style={{ color: 'rgba(251,246,238,0.58)' }}>✉️ {customerEmail}</span>
-                            </div>
-                          )}
-                        </div>
-                      </td>
-                      <td style={S.td}>
-                        <div style={{ fontWeight: '600', color: '#fff' }}>{b.service?.name || 'Service'}</div>
-                        <div style={{ fontSize: '0.75rem', color: 'rgba(251,246,238,0.5)', marginTop: 2 }}>
-                          💆 {b.staff?.name || 'Any Stylist'}
-                        </div>
-                      </td>
-                      <td style={{ ...S.td, whiteSpace: 'nowrap' }}>
-                        <div style={{ color: isToday ? '#34D399' : '#F1D592', fontWeight: '700' }}>
-                          {isToday ? 'Today' : formatIndianDate(b.date, { format: 'medium' })}
-                        </div>
-                        <div style={{ fontSize: '0.76rem', color: 'rgba(251,246,238,0.6)', marginTop: 2 }}>{b.timeSlot}</div>
-                      </td>
-                      <td style={{ ...S.td, fontWeight: '700', color: '#F1D592', whiteSpace: 'nowrap' }}>
-                        {formatINR(b.totalAmount)}
-                        {b.advanceAmount > 0 && (
-                          <div style={{ fontSize: '0.7rem', color: 'rgba(251,246,238,0.5)', fontWeight: '500' }}>
-                            Adv: {formatINR(b.advanceAmount)}
+                    return (
+                      <tr
+                        key={b._id}
+                        tabIndex={0}
+                        className="buc-ab-row"
+                        onClick={() => setActiveRowId(b._id)}
+                        onDoubleClick={() => {
+                          setActiveRowId(b._id);
+                          setSelected(b);
+                        }}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') {
+                            e.preventDefault();
+                            setActiveRowId(b._id);
+                            setSelected(b);
+                          }
+                        }}
+                        title="Double-click row to view details and actions"
+                        style={{
+                          cursor: 'pointer',
+                          userSelect: 'none',
+                          background: isRowActive ? 'rgba(241, 213, 146, 0.09)' : undefined,
+                        }}
+                      >
+                        <td style={{ ...S.td, color: '#E8B4A0', fontWeight: '700', whiteSpace: 'nowrap' }}>
+                          {b.bookingId}
+                        </td>
+                        <td style={S.td}>
+                          <div style={{ fontWeight: '600', color: '#FBF6EE' }}>{customerName}</div>
+                          <div style={{ display: 'flex', flexDirection: 'column', gap: 3, marginTop: 4, fontSize: '0.78rem' }}>
+                            {customerPhone ? (
+                              <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                                <span style={{ color: '#F1D592' }}>📞 {customerPhone}</span>
+                                <a
+                                  href={`tel:${customerPhone}`}
+                                  onClick={(e) => e.stopPropagation()}
+                                  onDoubleClick={(e) => e.stopPropagation()}
+                                  style={{
+                                    padding: '1px 6px',
+                                    borderRadius: '5px',
+                                    background: 'rgba(16,185,129,0.16)',
+                                    color: '#34D399',
+                                    fontSize: '0.7rem',
+                                    fontWeight: '700',
+                                    textDecoration: 'none',
+                                  }}
+                                  title="Call customer"
+                                >
+                                  Call
+                                </a>
+                                <a
+                                  href={buildWhatsAppHref(customerPhone, customerName, b)}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  onClick={(e) => e.stopPropagation()}
+                                  onDoubleClick={(e) => e.stopPropagation()}
+                                  style={{
+                                    padding: '1px 6px',
+                                    borderRadius: '5px',
+                                    background: 'rgba(52,211,153,0.18)',
+                                    color: '#6EE7B7',
+                                    fontSize: '0.7rem',
+                                    fontWeight: '700',
+                                    textDecoration: 'none',
+                                  }}
+                                  title="Send WhatsApp appointment reminder with pre-filled message"
+                                >
+                                  WA
+                                </a>
+                              </div>
+                            ) : (
+                              <span style={{ color: 'rgba(251,246,238,0.35)', fontSize: '0.74rem' }}>No phone provided</span>
+                            )}
+                            {customerEmail && (
+                              <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                                <span style={{ color: 'rgba(251,246,238,0.58)' }}>✉️ {customerEmail}</span>
+                              </div>
+                            )}
                           </div>
-                        )}
-                      </td>
-                      <td style={S.td}>
-                        <Badge s={b.paymentStatus} colorMap={paymentColors} />
-                      </td>
-                      <td style={S.td}>
-                        <Badge s={b.status} colorMap={statusColors} />
-                      </td>
-                      <td style={{ ...S.td, whiteSpace: 'nowrap' }} onClick={(e) => e.stopPropagation()}>
-                        {b.status === 'pending' && (
-                          <button type="button" style={S.actionBtn('#10B981')} onClick={() => updateStatus(b._id, 'confirmed')}>
-                            ✓ Confirm
-                          </button>
-                        )}
-                        {b.status === 'confirmed' && (
-                          <button type="button" style={S.actionBtn('#A87A51')} onClick={() => updateStatus(b._id, 'completed')}>
-                            Done
-                          </button>
-                        )}
-                        <button type="button" style={S.actionBtn('#60A5FA')} onClick={() => openEditModal(b)}>
-                          ✏️ Edit
-                        </button>
-                        <button type="button" style={S.actionBtn('#F1D592')} onClick={() => setSelected(b)}>
-                          Inspect →
-                        </button>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+                        </td>
+                        <td style={S.td}>
+                          <div style={{ fontWeight: '600', color: '#fff' }}>{b.service?.name || 'Service'}</div>
+                          <div style={{ fontSize: '0.75rem', color: 'rgba(251,246,238,0.5)', marginTop: 2 }}>
+                            💆 {b.staff?.name || 'Any Stylist'}
+                          </div>
+                        </td>
+                        <td style={{ ...S.td, whiteSpace: 'nowrap' }}>
+                          <div style={{ color: isToday ? '#34D399' : '#F1D592', fontWeight: '700' }}>
+                            {isToday ? 'Today' : formatIndianDate(b.date, { format: 'medium' })}
+                          </div>
+                          <div style={{ fontSize: '0.76rem', color: 'rgba(251,246,238,0.6)', marginTop: 2 }}>{b.timeSlot}</div>
+                        </td>
+                        <td style={{ ...S.td, fontWeight: '700', color: '#F1D592', whiteSpace: 'nowrap' }}>
+                          {formatINR(b.totalAmount)}
+                          {b.advanceAmount > 0 && (
+                            <div style={{ fontSize: '0.7rem', color: 'rgba(251,246,238,0.5)', fontWeight: '500' }}>
+                              Adv: {formatINR(b.advanceAmount)}
+                            </div>
+                          )}
+                        </td>
+                        <td style={S.td}>
+                          <Badge s={b.paymentStatus} colorMap={paymentColors} />
+                        </td>
+                        <td style={S.td}>
+                          <Badge s={b.status} colorMap={statusColors} />
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
           </div>
         ) : (
           <div className="buc-ab-cards-grid">
