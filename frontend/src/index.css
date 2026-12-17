@@ -416,17 +416,25 @@ dialog.buc-ab-dialog[open] {
   background: rgba(251, 246, 238, 0.03);
   border: 1px solid rgba(241, 213, 146, 0.14);
   border-radius: 16px;
-  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: visible;
   max-inline-size: 100%;
-  max-block-size: 70vh;
+  width: 100%;
+  box-sizing: border-box;
   container-type: inline-size;
 }
 
 .buc-ab-table {
   width: 100%;
+  max-width: 100%;
   table-layout: fixed;
-  border-collapse: separate;
-  border-spacing: 0;
+  border-collapse: collapse;
+}
+
+.buc-ab-table th,
+.buc-ab-table td {
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .buc-ab-ellipsis {
@@ -438,15 +446,12 @@ dialog.buc-ab-dialog[open] {
 }
 
 .buc-ab-table thead th {
-  position: sticky;
-  inset-block-start: 0;
-  z-index: 2;
   background: #1c120d;
 }
 
 .buc-ab-cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
   gap: 14px;
 }
 
@@ -486,10 +491,29 @@ dialog.buc-ab-dialog[open] {
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 960px) {
   .buc-ab-page {
     flex-direction: column !important;
   }
+  .buc-ab-page > div:first-child {
+    width: 100% !important;
+    height: auto !important;
+    position: static !important;
+    padding: 14px 16px !important;
+    border-right: none !important;
+    border-bottom: 1px solid rgba(251, 246, 238, 0.08) !important;
+  }
+  .buc-ab-page > div:first-child > div:nth-child(2) {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+  .buc-ab-table-wrap {
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 720px) {
   .buc-ab-filter-inputs {
     grid-template-columns: 1fr;
   }

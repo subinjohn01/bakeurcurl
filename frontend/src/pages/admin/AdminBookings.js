@@ -6,8 +6,8 @@ import { exportToCSV, exportToPDF } from '../../utils/exportUtils';
 import { formatINR, formatIndianDate } from '../../utils/localization';
 
 const S = {
-  page: { minHeight: '100vh', background: '#1d130e', display: 'flex', fontFamily: "'Inter', sans-serif", color: '#fff' },
-  content: { flex: 1, minWidth: 0, padding: '1.75rem', overflow: 'auto' },
+  page: { minHeight: '100vh', maxWidth: '100%', overflowX: 'hidden', background: '#1d130e', display: 'flex', fontFamily: "'Inter', sans-serif", color: '#fff' },
+  content: { flex: 1, minWidth: 0, padding: '1.5rem', overflowX: 'hidden' },
   header: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', flexWrap: 'wrap', gap: '1rem' },
   h1: { fontSize: '1.65rem', fontWeight: '800', fontFamily: "'Playfair Display', serif", color: '#F1D592', margin: 0 },
   kpiCard: (accentBg, accentBorder) => ({
@@ -79,19 +79,20 @@ const S = {
   },
   th: {
     textAlign: 'left',
-    padding: '0.8rem 0.65rem',
+    padding: '0.78rem 0.6rem',
     color: 'rgba(251,246,238,0.5)',
-    fontSize: '0.72rem',
+    fontSize: '0.7rem',
     fontWeight: '700',
-    letterSpacing: '0.05em',
+    letterSpacing: '0.04em',
     textTransform: 'uppercase',
     borderBottom: '1px solid rgba(241,213,146,0.14)',
-    whiteSpace: 'nowrap',
+    whiteSpace: 'normal',
+    lineHeight: 1.25,
   },
   td: {
-    padding: '0.85rem 0.65rem',
+    padding: '0.8rem 0.6rem',
     borderBottom: '1px solid rgba(251,246,238,0.06)',
-    fontSize: '0.83rem',
+    fontSize: '0.82rem',
     verticalAlign: 'middle',
     overflowWrap: 'break-word',
   },
@@ -880,10 +881,10 @@ export default function AdminBookings() {
               <table className="buc-ab-table">
                 <colgroup>
                   <col style={{ width: '20%' }} />
-                  <col style={{ width: '29%' }} />
-                  <col style={{ width: '23%' }} />
-                  <col style={{ width: '16%' }} />
-                  <col style={{ width: '12%' }} />
+                  <col style={{ width: '28%' }} />
+                  <col style={{ width: '22%' }} />
+                  <col style={{ width: '17%' }} />
+                  <col style={{ width: '13%' }} />
                 </colgroup>
                 <thead>
                   <tr>
@@ -891,7 +892,7 @@ export default function AdminBookings() {
                       'Appointment',
                       'Customer & Contact',
                       'Service & Stylist',
-                      'Amount & Payment',
+                      'Fee & Payment',
                       'Status',
                     ].map((h) => (
                       <th key={h} style={S.th}>
