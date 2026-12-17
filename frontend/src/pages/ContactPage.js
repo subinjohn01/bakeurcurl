@@ -82,18 +82,22 @@ export default function ContactPage() {
           <div style={S.infoItem}>Oppst. Chalakuzhi Road, Trivandrum, Kerala - 695004</div>
         </div>
         <div style={S.infoCard}>
-          <div style={S.infoTitle}><span>📞</span> Direct Contact</div>
-          <div style={S.infoItem}>Phone: <a href="tel:+917012001472" style={{ color: '#F1D592', textDecoration: 'none' }}>+91 70120 01472</a></div>
-          <div style={S.infoItem}>Email: <a href="mailto:bakeurcurls@gmail.com" style={{ color: '#F1D592', textDecoration: 'none' }}>bakeurcurls@gmail.com</a></div>
-        </div>
-        <div style={S.infoCard}>
           <div style={S.infoTitle}><span>🕒</span> Salon Hours</div>
           {hours.map((h) => (
             <div key={h.day} style={S.infoItem}><strong style={{ color: '#F1D592' }}>{h.day}:</strong> {h.time}</div>
           ))}
         </div>
         <div style={S.infoCard}>
-          <div style={S.infoTitle}><span>📸</span> Connect With Us</div>
+          <div style={S.infoTitle}><span>📞</span> Connect With Us</div>
+          <div style={S.infoItem}>
+            Phone:{' '}
+            <a
+              href="tel:+917012001472"
+              style={{ color: '#F1D592', textDecoration: 'none' }}
+            >
+              +91 70120 01472
+            </a>
+          </div>
           <div style={S.infoItem}>
             WhatsApp:{' '}
             <a
